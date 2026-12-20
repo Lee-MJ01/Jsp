@@ -20,7 +20,7 @@ public enum UserService {
 	INSTANCE;
 	
 	private UserDAO dao = UserDAO.getInstance();
-	private final String SENDER = "***REMOVED***";
+	private final String SENDER = System.getenv("MAIL_SENDER");
 	
 	public String sendEmailCode(String email) {
 		// Gmail SMTP 서버 설정
@@ -42,7 +42,7 @@ public enum UserService {
 			
 			@Override
 			protected javax.mail.PasswordAuthentication getPasswordAuthentication(){
-				String secret = "***REMOVED***";
+				String secret = System.getenv("MAIL_APP_PASSWORD");
 				return new PasswordAuthentication(SENDER, secret);
 			}		
 		});

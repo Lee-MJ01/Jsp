@@ -23,7 +23,7 @@
 	props.put("mail.smtp.ssl.enable", "true");
 	props.put("mail.smtp.ssl.trust", "smtp.gmail.com");
 	
-	String secret = "***REMOVED***";
+	String secret = System.getenv("MAIL_APP_PASSWORD");
 	
 	// Gmail SMTP 세션 생성
 	Session gmailSession = Session.getInstance(props, new Authenticator(){
